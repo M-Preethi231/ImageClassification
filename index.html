@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Vision | Universal Image AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    <main class="container">
+        <header>
+            <h1>Stellar Vision AI</h1>
+            <p>Upload any image from the universe and let the neural network identify it.</p>
+        </header>
+
+        <section class="upload-section">
+            <div id="dropzone" class="dropzone">
+                <div class="drop-content" id="dropContent">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Drag & drop an image here</p>
+                    <span>or click to browse local files</span>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                
+                <div class="preview-container hidden" id="previewContainer">
+                    <img id="imagePreview" src="" alt="Preview">
+                    <div class="scan-line hidden" id="scanLine"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section hidden" id="resultsSection">
+            <h2>Analysis Results</h2>
+            <div id="loading" class="loading hidden">
+                <div class="loader-spinner"></div>
+                Initializing Neural Engine...
+            </div>
+            <div class="results-list" id="resultsList">
+                <!-- Results go here via JS -->
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
